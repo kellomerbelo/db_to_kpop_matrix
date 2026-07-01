@@ -3,104 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>K-Pop Analytics Hub</title>
-  <!-- Tailwind CSS for modern, scannable styling -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>K-Pop Analytics Matrix</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans antialiased lines-bg">
+<body class="bg-slate-900 text-slate-100 font-sans p-4 antialiased">
 
-  <div class="max-w-7xl mx-auto p-4 space-y-6">
-    
-    <!-- LOADING SPLASH SHIELD -->
-    <div id="loadingShield" class="fixed inset-0 bg-slate-950/95 z-50 flex flex-col items-center justify-center space-y-3 transition-opacity duration-300">
-      <div class="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
-      <p class="text-sm font-bold tracking-widest text-pink-400 uppercase animate-pulse">Mounting Virtual SQL Engine...</p>
-      <p id="loadingStatus" class="text-xs text-gray-500 font-mono">Initializing WebAssembly...</p>
-    </div>
-
+  <div class="max-w-7xl mx-auto space-y-6">
     <!-- HEADER CONTROLS BAR -->
-    <header class="bg-slate-850 border border-slate-700 p-5 rounded-2xl shadow-xl space-y-4">
+    <header class="bg-slate-800 border border-slate-700 p-4 rounded-2xl shadow-xl space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 class="text-2xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
+          <h1 class="text-xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
             ARTIST MILESTONES MATRIX
           </h1>
-          <p class="text-xs text-gray-400 font-medium">Queried directly from split live repository SQL chunks.</p>
+          <p class="text-xs text-gray-400">Instant-load static matrix tracking live database milestones.</p>
         </div>
-        
-        <!-- Search Input -->
         <div class="relative w-full md:w-64">
-          <input type="text" id="searchBar" placeholder="Search artist or hangul..." 
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-pink-500 transition-colors placeholder-gray-500 text-white">
+          <input type="text" id="searchBar" placeholder="Search artist..." 
+                 class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-pink-500 transition-colors">
         </div>
       </div>
 
       <!-- FILTER CONTROLS HUB -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-700/50">
-        <!-- Gender Select -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-700/50">
         <div>
-          <label class="block text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">Lineup Type</label>
-          <select id="genderFilter" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
+          <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-400 mb-1">Lineup Type</label>
+          <select id="genderFilter" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-1.5 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
             <option value="all">All Lineups</option>
             <option value="female">Female</option>
             <option value="male">Male</option>
             <option value="coed">Co-Ed</option>
           </select>
         </div>
-
-        <!-- Presentation Filter -->
         <div>
-          <label class="block text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">Act Setup</label>
-          <select id="typeFilter" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
+          <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-400 mb-1">Act Setup</label>
+          <select id="typeFilter" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-1.5 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
             <option value="all">Groups & Solos</option>
             <option value="group">Groups Only</option>
             <option value="solo">Solos Only</option>
           </select>
         </div>
-
-        <!-- Mainstream Level Filter -->
         <div>
-          <label class="block text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">Mainstream Level</label>
-          <select id="msFilter" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
+          <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-400 mb-1">Mainstream Level</label>
+          <select id="msFilter" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-1.5 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
             <option value="all">All Tiers</option>
-            <option value="2">Level 2 (Top Mainstream)</option>
-            <option value="1">Level 1 (Mid Tier)</option>
-            <option value="0">Level 0 (Underground/Indie)</option>
+            <option value="2">Level 2</option>
+            <option value="1">Level 1</option>
+            <option value="0">Level 0</option>
           </select>
         </div>
-
-        <!-- Sort Rule Selector -->
         <div>
-          <label class="block text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1">Sort Metric</label>
-          <select id="sortBy" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
-            <option value="views DESC">Total MV Views</option>
-            <option value="sales DESC">Circle Album Sales</option>
-            <option value="pak_total DESC">Perfect All-Kills (PAK)</option>
-            <option value="awards DESC">Music Show Awards</option>
-            <option value="yawards_total DESC">Year-End Daesangs</option>
+          <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-400 mb-1">Sort Metric</label>
+          <select id="sortBy" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-1.5 text-xs text-gray-200 focus:outline-none focus:border-pink-500">
+            <option value="views">Total MV Views</option>
+            <option value="sales">Circle Album Sales</option>
+            <option value="pak_total">Perfect All-Kills (PAK)</option>
+            <option value="awards">Music Show Trophies</option>
+            <option value="yawards_total">End-of-Year Prizes</option>
           </select>
         </div>
       </div>
     </header>
 
     <!-- LIVE DATA BOARD GRID -->
-    <div id="matrixGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <!-- Dynamic rows load here -->
-    </div>
-    
-    <!-- Empty State -->
-    <div id="noResults" class="hidden text-center py-12 text-gray-500 font-medium">
-      No artists match your active matrix filter parameters.
-    </div>
-    
-    <footer class="text-center text-[11px] text-gray-600 tracking-wider">
-      ENGINE CORE: SQLITE3 WASM / CLIENT-SIDE MEMORY TRANSACTIONS
-    </footer>
-
+    <div id="matrixGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="noResults" class="hidden text-center py-12 text-gray-500">No matching artists found.</div>
   </div>
 
   <script>
-    let dbInstance = null;
+    let artistDatabase = [];
 
     function formatNumber(num) {
       if (!num) return '0';
@@ -110,146 +81,86 @@
       return num;
     }
 
-    // Direct Multi-Chunk File Compilation
-    async function bootSqlEngine() {
-      const statusText = document.getElementById('loadingStatus');
+    async function loadData() {
       try {
-        // 1. Compile virtual SQL environment
-        const config = { locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${file}` };
-        const SQL = await initSqlJs(config);
-        dbInstance = new SQL.Database();
-
-        // 2. Stream custom split SQL text dumps directly from storage paths
-        statusText.innerText = "Streaming Data Chunk 1/2...";
-        const res1 = await fetch('mainbackup_2026-07-01_1.sql');
-        const sqlText1 = await res1.text();
-
-        statusText.innerText = "Streaming Data Chunk 2/2...";
-        const res2 = await fetch('mainbackup_2026-07-01_2.sql');
-        const sqlText2 = await res2.text();
-
-        statusText.innerText = "Assembling virtual database block matrix...";
-        // Stitch chunk arrays cleanly back to memory logic chains
-        let sqlText = sqlText1 + "\n" + sqlText2;
-
-        // 3. Apply standard MySQL -> SQLite dynamic regex syntax translation
-        sqlText = sqlText
-          .replace(/ENGINE=MyISAM/g, '')
-          .replace(/DEFAULT CHARSET=utf8/g, '')
-          .replace(/COLLATE=utf8_unicode_ci/g, '')
-          .replace(/CHARACTER SET utf8/g, '')
-          .replace(/enum\([^)]+\)/g, 'TEXT') 
-          .replace(/\\\//g, '/')             
-          .replace(/\\"/g, '"');             
-
-        // 4. Fire directly inside transient memory thread architectures
-        dbInstance.run(sqlText);
-
-        // Terminate screen guard layer safely
-        const loader = document.getElementById('loadingShield');
-        loader.classList.add('opacity-0');
-        setTimeout(() => loader.remove(), 300);
-
-        executeQuery();
+        const response = await fetch('artists.json');
+        artistDatabase = await response.json();
+        renderMatrix();
       } catch (err) {
-        console.error("Critical database execution error logged: ", err);
-        statusText.innerHTML = `<span class="text-red-500 font-bold">Engine Crash.</span> Ensure file names match perfectly in your repository.`;
+        console.error("Error loading optimized JSON data file: ", err);
       }
     }
 
-    function executeQuery() {
-      if (!dbInstance) return;
-
+    function renderMatrix() {
       const grid = document.getElementById('matrixGrid');
       const emptyState = document.getElementById('noResults');
-
+      
       const search = document.getElementById('searchBar').value.toLowerCase();
       const gender = document.getElementById('genderFilter').value;
       const actSetup = document.getElementById('typeFilter').value;
       const msLevel = document.getElementById('msFilter').value;
-      const order = document.getElementById('sortBy').value;
+      const sortBy = document.getElementById('sortBy').value;
 
-      // Construct parameterized SQL where constraints
-      let conditions = ["1=1"];
-      if (search) conditions.push(`(LOWER(name) LIKE '%${search}%' OR LOWER(kname) LIKE '%${search}%')`);
-      if (gender !== 'all') conditions.push(`members = '${gender}'`);
-      if (actSetup === 'solo') conditions.push(`issolo = 'y'`);
-      if (actSetup === 'group') conditions.push(`issolo = 'n'`);
-      if (msLevel !== 'all') conditions.push(`mslevel = ${msLevel}`);
+      let filtered = artistDatabase.filter(artist => {
+        const matchSearch = artist.name.toLowerCase().includes(search) || artist.kname.includes(search);
+        const matchGender = (gender === 'all') || artist.members === gender;
+        const matchSetup = (actSetup === 'all') || (actSetup === 'solo' && artist.issolo === 'y') || (actSetup === 'group' && artist.issolo === 'n');
+        const matchMS = (msLevel === 'all') || artist.mslevel.toString() === msLevel;
+        return matchSearch && matchGender && matchSetup && matchMS;
+      });
 
-      const finalQuery = `SELECT id, name, kname, sales, views, pak_total, awards, yawards_total, mslevel FROM app_kpop_group WHERE ${conditions.join(' AND ')} ORDER BY ${order};`;
+      filtered.sort((a, b) => b[sortBy] - a[sortBy]);
+      grid.innerHTML = '';
 
-      try {
-        const res = dbInstance.exec(finalQuery);
-        grid.innerHTML = '';
-
-        if (res.length === 0 || !res[0].values) {
-          emptyState.classList.remove('hidden');
-          return;
-        }
-        emptyState.classList.add('hidden');
-
-        const columns = res[0].columns;
-        const rows = res[0].values;
-
-        rows.forEach(row => {
-          const artist = {};
-          columns.forEach((col, i) => { artist[col] = row[i]; });
-
-          const card = document.createElement('div');
-          card.className = "bg-slate-800/90 border border-slate-700/60 p-4 rounded-xl shadow-md flex flex-col justify-between hover:border-pink-500/50 transition-all duration-200 transform hover:-translate-y-0.5";
-          
-          card.innerHTML = `
-            <div>
-              <div class="flex items-start justify-between">
-                <div>
-                  <h3 class="font-bold text-base text-white flex items-center gap-1.5">
-                    ${artist.name}
-                    <span class="text-[10px] text-gray-500 font-mono font-normal">#${artist.id}</span>
-                  </h3>
-                  <p class="text-xs text-slate-400 font-medium">${artist.kname}</p>
-                </div>
-                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full tracking-wide uppercase bg-slate-950 border border-slate-700 text-pink-400">
-                  Tier ${artist.mslevel}
-                </span>
-              </div>
-              
-              <div class="grid grid-cols-3 gap-2 my-4 text-center">
-                <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
-                  <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">Sales</span>
-                  <span class="text-xs font-bold text-violet-300 font-mono">${formatNumber(artist.sales)}</span>
-                </div>
-                <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
-                  <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">MV Views</span>
-                  <span class="text-xs font-bold text-blue-300 font-mono">${formatNumber(artist.views)}</span>
-                </div>
-                <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
-                  <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">PAKs</span>
-                  <span class="text-xs font-bold text-emerald-300 font-mono">${artist.pak_total}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-2 border-t border-slate-700/40 text-[11px] text-gray-400">
-              <div>🏆 Music Shows: <strong class="text-white font-mono">${artist.awards}</strong></div>
-              <div>👑 Daesangs: <strong class="text-pink-400 font-mono">${artist.yawards_total}</strong></div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-      } catch (queryErr) {
-        console.error("Execution runtime query error encountered: ", queryErr);
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
       }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(artist => {
+        const card = document.createElement('div');
+        card.className = "bg-slate-800 border border-slate-700 p-4 rounded-xl shadow flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-bold text-white">${artist.name} <span class="text-[10px] text-gray-500 font-mono font-normal">#${artist.id}</span></h3>
+                <p class="text-xs text-slate-400">${artist.kname}</p>
+              </div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full uppercase bg-slate-950 text-pink-400 border border-slate-700">Tier ${artist.mslevel}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 my-4 text-center">
+              <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
+                <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">Sales</span>
+                <span class="text-xs font-bold text-violet-300 font-mono">${formatNumber(artist.sales)}</span>
+              </div>
+              <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
+                <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">Views</span>
+                <span class="text-xs font-bold text-blue-300 font-mono">${formatNumber(artist.views)}</span>
+              </div>
+              <div class="bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/30">
+                <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">PAKs</span>
+                <span class="text-xs font-bold text-emerald-300 font-mono">${artist.pak_total}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-700/40 text-[11px] text-gray-400">
+            <div>🏆 Shows: <strong class="text-white">${artist.awards}</strong></div>
+            <div>👑 Daesangs: <strong class="text-pink-400">${artist.yawards_total}</strong></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      bootSqlEngine();
-      document.getElementById('searchBar').addEventListener('input', executeQuery);
-      document.getElementById('genderFilter').addEventListener('change', executeQuery);
-      document.getElementById('typeFilter').addEventListener('change', executeQuery);
-      document.getElementById('msFilter').addEventListener('change', executeQuery);
-      document.getElementById('sortBy').addEventListener('change', executeQuery);
+      loadData();
+      document.getElementById('searchBar').addEventListener('input', renderMatrix);
+      document.getElementById('genderFilter').addEventListener('change', renderMatrix);
+      document.getElementById('typeFilter').addEventListener('change', renderMatrix);
+      document.getElementById('msFilter').addEventListener('change', renderMatrix);
+      document.getElementById('sortBy').addEventListener('change', renderMatrix);
     });
   </script>
 </body>
